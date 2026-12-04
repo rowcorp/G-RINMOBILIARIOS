@@ -6,6 +6,20 @@
   let property = null;
   let translations = {};
 
+  function youtubeEmbedUrl(value) {
+    try {
+      const url = new URL(value);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      let videoId = "";
+      if (host === "youtu.be") videoId = url.pathname.split("/").filter(Boolean)[0] || "";
+      else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+        if (url.pathname === "/watch") videoId = url.searchParams.get("v") || "";
+        else if (/^\/(embed|shorts)\//.test(url.pathname)) videoId = url.pathname.split("/")[2] || "";
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(videoId) ? `https://www.youtube-nocookie.com/embed/${videoId}` : "";
+    } catch (_) { return ""; }
+  }
+
   function render() {
     if (!property) return;
     const visible = window.localizeListing(property, "properties", translations);
@@ -31,6 +45,17 @@
       image.setAttribute("aria-label", `${window.siteLanguage() === "en" ? "View photo" : "Ver foto"} ${index + 1} ${window.siteLanguage() === "en" ? "of" : "de"} ${paths.length}`);
       gallery.append(image);
     });
+    const videoSection = document.getElementById("detalle-video-seccion");
+    const videoFrame = document.getElementById("detalle-video");
+    const videoUrl = youtubeEmbedUrl(property.videoUrl);
+    videoSection.hidden = !videoUrl;
+    if (videoUrl) {
+      videoFrame.src = videoUrl;
+      videoFrame.title = `${visible.title || window.siteText("Propiedad")} — ${window.siteLanguage() === "en" ? "property video" : "video de la propiedad"}`;
+      document.getElementById("detalle-video-titulo").textContent = window.siteLanguage() === "en" ? "Property video" : "Video de la propiedad";
+    } else {
+      videoFrame.removeAttribute("src");
+    }
     const items = [];
     if (property.bedrooms) items.push(window.siteLanguage() === "en" ? `${property.bedrooms} bedrooms` : `${property.bedrooms} habitaciones`);
     if (property.bathrooms) items.push(window.siteLanguage() === "en" ? `${property.bathrooms} bathrooms` : `${property.bathrooms} baños`);

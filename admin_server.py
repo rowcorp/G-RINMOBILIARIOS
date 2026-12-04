@@ -52,6 +52,36 @@ def serialize_reference_code_assignments(function):
     return wrapped
 
 
+def normalize_youtube_video_url(value: object) -> str:
+    """Accept regular YouTube watch, short, and embed links; reject other hosts."""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    if len(raw) > 500:
+        raise ValueError("El enlace de YouTube es demasiado largo.")
+    try:
+        parsed = urllib.parse.urlsplit(raw)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
+            raise ValueError
+        if host in ("youtu.be", "www.youtu.be"):
+            video_id = parsed.path.strip("/").split("/")[0]
+        elif host in ("youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"):
+            if parsed.path == "/watch":
+                video_id = urllib.parse.parse_qs(parsed.query).get("v", [""])[0]
+            elif parsed.path.startswith("/embed/") or parsed.path.startswith("/shorts/"):
+                video_id = parsed.path.split("/")[2]
+            else:
+                raise ValueError
+        else:
+            raise ValueError
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            raise ValueError
+    except (ValueError, IndexError, urllib.parse.Error) as error:
+        raise ValueError("Ingresa un enlace válido de YouTube (youtube.com o youtu.be).") from error
+    return f"https://www.youtube.com/watch?v={video_id}"
+
+
 def read_dotenv() -> None:
     env_file = ROOT / ".env.admin"
     if not env_file.exists():
@@ -848,6 +878,7 @@ class Handler(BaseHTTPRequestHandler):
         city_en = str(body.get("cityEn", "")).strip()[:100]
         type_en = str(body.get("typeEn", "")).strip()[:60]
         details_en = str(body.get("detailsEn", "")).strip()[:6000]
+        video_url = normalize_youtube_video_url(body.get("videoUrl", ""))
         if not title or not department or not city or not property_type:
             raise ValueError("Completa nombre, departamento, ciudad y tipo de inmueble.")
         try:
@@ -922,7 +953,8 @@ class Handler(BaseHTTPRequestHandler):
                      "titleEn": title_en, "summaryEn": summary_en, "departmentEn": department_en,
                      "cityEn": city_en, "typeEn": type_en, "detailsEn": details_en,
                      "bedrooms": bedrooms, "bathrooms": bathrooms, "area": area,
-                     "areaHectares": area_hectares, "images": image_paths})
+                     "areaHectares": area_hectares, "images": image_paths,
+                     "videoUrl": video_url})
         if item not in properties:
             properties.append(item)
         else:
