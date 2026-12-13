@@ -23,7 +23,8 @@
     "typeEn": "House",
     "detailsEn": "Approximate lot dimensions: 17.5 m front, 12 m side, and 10 m rear; irregular area. Three bedrooms. The basement studio (6 x 7 m) includes a bedroom, bathroom, kitchen, and patio; it can be rented for COP $380,000. Underground 3,000-liter water tank. The property has a patio and an irregular 3-meter slab area. Connected to water, electricity, and natural gas.",
     "areaHectares": 0.0,
-    "referenceCode": "000011"
+    "referenceCode": "000011",
+    "videoUrl": "https://www.youtube.com/watch?v=yMnHCjFtdD0"
   },
   {
     "id": "lote",
@@ -860,7 +861,7 @@
     "city": "Carmen de apicala",
     "type": "Casa",
     "price": 135000000,
-    "summary": "Casa de 72 metros cuadrados en 1350 millones",
+    "summary": "Casa de 72 metros cuadrados en 135 millones",
     "details": "Se vende propiedad ubicada en el barrio altos de arenitas en el carmen de Apicalá\ncon red de gas natural, acueducto, alcantarillado, alumbrado público y luz.\nescritura pública individual ¿, libre de hipoteca. impuestos al día.",
     "titleEn": "Casa en Altos de Arenitas",
     "summaryEn": "72-square-meter house for 1.35 billion",
@@ -868,11 +869,12 @@
     "cityEn": "Carmen de apicala",
     "typeEn": "House",
     "detailsEn": "Property for sale located in the Altos de Arenitas neighborhood in El Carmen de Apicalá.\nEquipped with natural gas, water supply, sewage system, public lighting, and electricity.\nIndividual public deed; free of mortgages. Taxes are up to date.",
-    "bedrooms": 0,
-    "bathrooms": 0,
+    "bedrooms": 3,
+    "bathrooms": 1,
     "area": 72,
     "areaHectares": 0.0,
-    "referenceCode": "000037"
+    "referenceCode": "000037",
+    "videoUrl": "https://www.youtube.com/watch?v=gAjv9fuvjmw"
   },
   {
     "id": "chalet-bugambiles",
@@ -988,7 +990,8 @@
     "bathrooms": 0,
     "area": 60,
     "areaHectares": 0.0,
-    "referenceCode": "000040"
+    "referenceCode": "000040",
+    "videoUrl": "https://www.youtube.com/watch?v=fBt39xJmqIs"
   },
   {
     "id": "lote-comercial-sobre-dinastia-del-sol",
@@ -1068,6 +1071,7 @@
     "bedrooms": 5,
     "bathrooms": 2,
     "area": 150,
-    "areaHectares": 0.0
+    "areaHectares": 0.0,
+    "videoUrl": "https://www.youtube.com/watch?v=K5sSoWoFqWo"
   }
 ]
